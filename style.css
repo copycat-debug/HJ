@@ -1,0 +1,196 @@
+:root {
+    --parchment: #e4d5b7;
+    --dark-leather: #2c1a12;
+    --gold: #d4af37;
+    --ink: #2b1f15;
+    --curse-red: #8b0000;
+}
+
+body {
+    background-color: #050505;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    perspective: 2500px;
+    overflow: hidden;
+    font-family: 'Noto Serif KR', serif;
+}
+
+/* 마법 배경 */
+.magic-background {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #1a1005 0%, #000 80%);
+    z-index: -2;
+}
+
+.stars {
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+    opacity: 0.4;
+    animation: rotate 120s linear infinite;
+    z-index: -1;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.book-container {
+    width: 500px;
+    height: 700px;
+    position: relative;
+}
+
+.book {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.leaf {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-origin: left;
+    transform-style: preserve-3d;
+    transition: transform 1.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+    z-index: 1;
+}
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    background-color: var(--parchment);
+    background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+    box-shadow: inset 0 0 100px rgba(100, 70, 30, 0.2);
+    padding: 40px;
+    box-sizing: border-box;
+    cursor: pointer;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+.page.back {
+    transform: rotateY(180deg);
+}
+
+.leaf.flipped {
+    transform: rotateY(-180deg);
+}
+
+/* 표지 스타일 */
+.cover {
+    background: var(--dark-leather) url('https://www.transparenttextures.com/patterns/dark-leather.png');
+    color: var(--gold);
+    border: 12px double var(--gold);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.cover-content h1 { font-family: 'Cinzel', serif; font-size: 3.5rem; margin: 10px 0; }
+.cover-content p { font-family: 'Cinzel', serif; letter-spacing: 2px; opacity: 0.8; }
+
+.emblem {
+    width: 100px;
+    height: 100px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    margin: 30px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Pinyon Script', cursive;
+    font-size: 4rem;
+}
+
+/* 본문 스타일 */
+h2, h3 {
+    font-family: 'Cinzel', serif;
+    color: #4a2c1a;
+    text-align: center;
+    border-bottom: 2px solid #8b6a32;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+
+.spell-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.spell {
+    padding: 5px 0;
+    transition: transform 0.2s;
+}
+
+.spell .name {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-weight: bold;
+    color: #8b0000;
+    font-size: 1.1rem;
+}
+
+.spell .desc {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--ink);
+    margin-top: 3px;
+    line-height: 1.4;
+}
+
+/* 어둠의 마법 효과 */
+.spell.dark .name {
+    color: #000;
+    text-shadow: 0 0 5px rgba(255, 0, 0, 0.4);
+}
+
+.curse-page {
+    background: rgba(255, 0, 0, 0.05);
+}
+
+.warning-seal {
+    position: absolute;
+    bottom: 80px;
+    right: 40px;
+    border: 3px solid rgba(139, 0, 0, 0.4);
+    color: rgba(139, 0, 0, 0.4);
+    padding: 5px 15px;
+    transform: rotate(-15deg);
+    font-family: 'Cinzel', serif;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.page-num {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: 'Pinyon Script', cursive;
+    font-size: 1.2rem;
+    color: #8b6a32;
+}
+
+.instruction {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    margin-top: 40px;
+    animation: blink 2s infinite;
+}
+
+@keyframes blink { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
